@@ -1,0 +1,21 @@
+[package]
+name = "nestrs-nest-locks"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-locks"
+description = "Distributed leases with fencing for Nest Rust"
+
+[lib]
+name = "nest_locks"
+path = "index.rs"
+
+[dependencies]
+async-trait = "0.1"
+nest-core = { package = "nestrs-nest", path = "../nestrs-nest/packages/core", version = "0.2.0" }
+nest-store-kit = { package = "nestrs-store-kit", path = "../nestrs-store-kit", version = "0.1.0" }
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time", "macros"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+uuid = { version = "1", features = ["v4"] }
